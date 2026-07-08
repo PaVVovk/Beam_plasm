@@ -1,0 +1,9 @@
+*.o
+*.mod
+*.exe
+*.cbp
+*.txt
+*.zip
+_Data/
+
+!bolsigminus.exe
