@@ -19,8 +19,8 @@
         
     eps_e = epsilon_e(E_r_im)
         
-    B(0) = - D_e / (2 * h_k(0)) - k_e * E_r_im(0) * eps_e(0)
-    C(0) = - D_e / (2 * h_k(0)) - v_e / 4.0_dp
+    B(0) = - D_e / (2 * h_k(0)) 
+    C(0) = - D_e / (2 * h_k(0)) + k_e * E_r_im(0) * (1.0_dp - eps_e(0)) - v_e / 4.0_dp
     F(0) = 0.0_dp
 	
     do k = 1, M-1
@@ -32,9 +32,9 @@
 			   - (C(k) - h_half_k(k) * sitau) * n_e_i(k))
 	end do
 	
-	A(M) = D_e / (2.0_dp * h_k(M-1)) - k_e * E_r_im(M-1) * (1.0_dp - eps_e(M-1))
+	A(M) = D_e / (2.0_dp * h_k(M-1)) 
     B(M) = 0.0_dp
-    C(M) = D_e / (2.0_dp * h_k(M-1)) + v_e / 4.0_dp
+    C(M) = D_e / (2.0_dp * h_k(M-1)) + k_e * E_r_im(M-1) * eps_e(M-1) + v_e / 4.0_dp
     F(M) = 0.0_dp
      
     ! Метод прогонки

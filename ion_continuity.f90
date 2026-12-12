@@ -18,8 +18,8 @@ subroutine solve_ion_continuity(tau,n_i_m1,n_e_im,E_r_im)
     
     eps_i = epsilon_i(E_r_im)
 	
-	B(0) = - D_i / (2 * h_k(0)) + k_i * E_r_im(0) * eps_i(0)
-    C(0) = - D_i / (2 * h_k(0)) - v_i / 4.0_dp
+	B(0) = - D_i / (2 * h_k(0)) 
+    C(0) = - D_i / (2 * h_k(0)) - k_i * E_r_im(0) * (1.0_dp - eps_i(0)) - v_i / 4.0_dp
     F(0) = 0.0_dp
 	
     do k = 1, M-1
@@ -31,9 +31,9 @@ subroutine solve_ion_continuity(tau,n_i_m1,n_e_im,E_r_im)
 			   - (C(k) - h_half_k(k) * sitau) * n_i_i(k))
 	end do
 	
-	A(M) = D_i / (2.0_dp * h_k(M-1)) + k_i * E_r_im(M-1) * (1.0_dp - eps_i(M-1))
+	A(M) = D_i / (2.0_dp * h_k(M-1)) 
     B(M) = 0.0_dp
-    C(M) = D_i / (2.0_dp * h_k(M-1)) + v_i / 4.0_dp
+    C(M) = D_i / (2.0_dp * h_k(M-1)) - k_i * E_r_im(M-1) * eps_i(M-1) + v_i / 4.0_dp
     F(M) = 0.0_dp
 	
 ! Прямой ход
