@@ -5,7 +5,7 @@ program concentration
     integer :: k, step_count, t_counter, k_c
     integer, parameter :: T_count = 50
     real(dp) :: tau, h
-    real(dp) :: delta, L
+    real(dp) :: delta
     real(dp) :: t_max,t,t0,dt
     real(dp) :: t_out(0:T_count)
     logical :: repeat_flag
@@ -27,6 +27,15 @@ program concentration
     delta = 0.1_dp    
     print *, 'Enter the DELTA thickening parameter. Now delta = ',delta     !fav
     read *, delta
+    V_bat = 5.0_dp
+    print *, 'Enter battery voltage V_bat (V). Now V_bat = 5 V'
+	read *, V_bat
+	R = 100.0_dp
+	print *, 'Enter external resistance R (Om). Now R = 100 Om'
+	read *, R
+	S = 1.0_dp
+	print *, 'Enter electrode area S (cm^2). Now S = 1 cm^2'
+	read *, S; S = S / 1.0e4_dp
     
     
 ! Выделение памяти
@@ -36,6 +45,7 @@ program concentration
     allocate(E_r_i(0:M-1));     allocate(n_e_final(0:M))
     allocate(n_i_final(0:M));   allocate(E_r_final(0:M-1))
     allocate(phi(0:M));			allocate(q_ion(0:M))
+    allocate(j_tot(0:M-1)); allocate(j_e(0:M-1)); allocate(j_i(0:M-1))
     !Значения коэффициентов     
     N = p/(k_b*T_gas)
     rho = p * mu / (8.31_dp * T_gas)
@@ -114,14 +124,22 @@ program concentration
     end do
     tau = minval(h_k**2/(4.0_dp*D_e))
     
+    !Инициализация параметров
     t = 0
     step_count = 0
     t_counter = 0
     
     n_e_i = ne0
     n_i_i = ne0
-    phi = 0.0_dp
-    E_r_i = 0.0_dp
+    E_r_i = V_bat / L
+    do k = 0, M
+		phi(k) = V_bat * (1 - r_k(k) / L)
+    end do
+    I_circ = 0.0_dp
+    j_tot = 0.0_dp
+    j_e = 0.0_dp
+    j_i = 0.0_dp
+    V_plasm = V_bat
            
     call show_parameters(t_counter, t)
     

@@ -1,8 +1,9 @@
     !Решение уравнения Пуассона
-    subroutine solve_poisson(n_e_m1, n_i_m1, E_r_m1, phi_m)
+subroutine solve_poisson(n_e_m1, n_i_m1, E_r_m1, phi_m, V_plasm_m)
     use variables
     implicit none
     real(dp), intent(in) :: n_e_m1(0:M), n_i_m1(0:M)
+    real(dp), intent(in) :: V_plasm_m
     real(dp), intent(out) :: E_r_m1(0:M-1), phi_m(0:M)
 
     integer :: k
@@ -14,7 +15,7 @@
 !
     C(0) = 1.0_dp
     B(0) = 0.0_dp
-    F(0) = 0.0_dp
+    F(0) = V_plasm_m
 
     do k = 1, M-1
         A(k) = 1 / h_k(k-1)
@@ -52,4 +53,4 @@
         E_r_m1(k) = (phi_m(k) - phi_m(k+1)) / h_k(k)
     end do
     
-    end subroutine solve_poisson
+end subroutine solve_poisson

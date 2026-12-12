@@ -39,7 +39,7 @@
 		if (l_f >= 1.0_dp) then
 			q_i = 0.0_dp
 		else
-			q_i = j_b * 1.0e5_dp * rho / (2 * I) * (0.78_dp - 0.0005_dp * E_b)	&
+			q_i = j_b * 1.0e5_dp * rho / (2 * E_ion) * (0.78_dp - 0.0005_dp * E_b)	&
 			      * E_b / R_e * (1 + sin(l_f * pi))
 		end if
 	end function Q

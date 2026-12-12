@@ -14,11 +14,14 @@ module variables
     real(dp), parameter :: m_e = 9.1e-31_dp
     real(dp), parameter :: k_b = 1.380649e-23_dp, pi = 3.14159265_dp
     real(dp), parameter :: e = 1.602176634e-19_dp, epsilon0 = 8.85e-12_dp
+    real(dp) :: I_circ, V_bat, V_plasm, R !ток в схеме, напряжение источника, напряжение между обкладками, сопротивление резистора
+    real(dp) :: L, S !расстояние между пластинами и их площадь 
     real(dp) :: v_e, v_i, T_e
-    real(dp), parameter :: I = 15.76_dp * e
+    real(dp), parameter :: E_ion = 15.76_dp * e
     real(dp), allocatable :: q_ion(:)
     real(dp), allocatable :: n_e_i(:), n_i_i(:), E_r_i(:)
     real(dp), allocatable :: n_e_final(:), n_i_final(:), E_r_final(:), phi(:)
+    real(dp), allocatable :: j_tot(:), j_e(:), j_i(:)
     character ch    
     character*6 ch_nt0
 end module variables
